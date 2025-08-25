@@ -114,9 +114,9 @@ export function GameControls({ onNavigate }: GameControlsProps) {
           </Button>
           
           <div className="text-xs text-gray-400 mt-1 md:mt-2">
-            <div className="hidden md:block">Click faces to rotate</div>
-            <div className="hidden md:block">Use arrow keys</div>
-            <div>Moves: {moveHistory.length}</div>
+            <div className="hidden md:block">לחץ על פיסות הקובייה לסיבוב הפן</div>
+            <div className="hidden md:block">רק החתיכות בקצה הפן מסובבות את הפן</div>
+            <div>מהלכים: {moveHistory.length}</div>
             <div className="text-xs">תזוזה: {MOVEMENT_TYPES[movementType].name}</div>
           </div>
         </div>

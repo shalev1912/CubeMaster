@@ -24,18 +24,39 @@ export function RubiksCube() {
   const handlePieceClick = useCallback((position: Position3D) => {
     if (isAnimating || isScrambling) return;
 
-    // Determine which face to rotate based on the clicked piece
+    // Only rotate if the piece is on the edge of a face (not center pieces)
     let face: string | null = null;
     
-    if (position.x === 1) face = "R"; // Right face
-    else if (position.x === -1) face = "L"; // Left face
-    else if (position.y === 1) face = "U"; // Up face
-    else if (position.y === -1) face = "D"; // Down face
-    else if (position.z === 1) face = "F"; // Front face
-    else if (position.z === -1) face = "B"; // Back face
+    // Right face - only pieces that are fully on the right side
+    if (position.x === 1 && (position.y !== 0 || position.z !== 0)) {
+      face = "R";
+    }
+    // Left face - only pieces that are fully on the left side  
+    else if (position.x === -1 && (position.y !== 0 || position.z !== 0)) {
+      face = "L";
+    }
+    // Up face - only pieces that are fully on the top
+    else if (position.y === 1 && (position.x !== 0 || position.z !== 0)) {
+      face = "U";
+    }
+    // Down face - only pieces that are fully on the bottom
+    else if (position.y === -1 && (position.x !== 0 || position.z !== 0)) {
+      face = "D";
+    }
+    // Front face - only pieces that are fully on the front
+    else if (position.z === 1 && (position.x !== 0 || position.y !== 0)) {
+      face = "F";
+    }
+    // Back face - only pieces that are fully on the back
+    else if (position.z === -1 && (position.x !== 0 || position.y !== 0)) {
+      face = "B";
+    }
 
     if (face) {
+      console.log(`Rotating face ${face} from piece at position:`, position);
       performRotation(face);
+    } else {
+      console.log("Center piece clicked, no rotation");
     }
   }, [isAnimating, isScrambling]);
 
