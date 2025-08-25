@@ -3,6 +3,23 @@ import { subscribeWithSelector } from "zustand/middleware";
 import { CubeState, CubeSkin, CubeType, CUBE_SKINS, CUBE_TYPES } from "../cubeTypes";
 import { createSolvedCube, scrambleCubeState, rotateFace, checkSolved, undoMove } from "../cubeLogic";
 
+export type MovementType = "instant" | "smooth" | "slow" | "bouncy";
+
+export interface MovementSettings {
+  id: MovementType;
+  name: string;
+  animationDuration: number;
+  easing: string;
+  description: string;
+}
+
+export const MOVEMENT_TYPES: Record<MovementType, MovementSettings> = {
+  instant: { id: "instant", name: "מיידי", animationDuration: 50, easing: "linear", description: "תזוזה מיידית ללא אנימציה" },
+  smooth: { id: "smooth", name: "חלק", animationDuration: 300, easing: "ease-out", description: "תזוזה חלקה ומהירה" },
+  slow: { id: "slow", name: "איטי", animationDuration: 800, easing: "ease-in-out", description: "תזוזה איטית ומדויקת" },
+  bouncy: { id: "bouncy", name: "קופצני", animationDuration: 600, easing: "cubic-bezier(0.68, -0.55, 0.265, 1.55)", description: "תזוזה קופצנית ומשעשעת" }
+};
+
 interface CubeStore {
   // Cube state
   cubeState: CubeState;
@@ -16,12 +33,20 @@ interface CubeStore {
   ownedSkins: string[];
   ownedTypes: string[];
   
+  // Movement and rotation settings
+  autoRotate: boolean;
+  movementType: MovementType;
+  
   // Actions
   setCubeState: (state: CubeState) => void;
   scrambleCube: () => void;
   resetCube: () => void;
   addMove: (move: string) => void;
   undoLastMove: () => void;
+  
+  // Settings actions
+  setAutoRotate: (enabled: boolean) => void;
+  setMovementType: (type: MovementType) => void;
   
   // Customization actions
   setSelectedSkin: (skin: CubeSkin) => void;
@@ -43,6 +68,10 @@ export const useCube = create<CubeStore>()(
     selectedType: CUBE_TYPES.classic3x3,
     ownedSkins: ["classic"], // Everyone starts with classic skin
     ownedTypes: ["classic3x3"], // Everyone starts with 3x3 cube
+    
+    // Movement and rotation settings
+    autoRotate: true,
+    movementType: "smooth" as MovementType,
     
     setCubeState: (state) => {
       const solved = checkSolved(state);
@@ -105,6 +134,14 @@ export const useCube = create<CubeStore>()(
         isSolved: true,
         moveHistory: []
       });
+    },
+    
+    setAutoRotate: (enabled) => {
+      set({ autoRotate: enabled });
+    },
+    
+    setMovementType: (type) => {
+      set({ movementType: type });
     },
     
     purchaseSkin: async (skinId) => {

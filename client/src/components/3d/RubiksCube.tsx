@@ -3,7 +3,7 @@ import { useFrame } from "@react-three/fiber";
 import { Group } from "three";
 import * as THREE from "three";
 import { CubePiece } from "./CubePiece";
-import { useCube } from "../../lib/stores/useCube";
+import { useCube, MOVEMENT_TYPES } from "../../lib/stores/useCube";
 import { useAudio } from "../../lib/stores/useAudio";
 import { CUBE_COLORS, CubeState, Position3D } from "../../lib/cubeTypes";
 import { checkSolved, rotateFace } from "../../lib/cubeLogic";
@@ -11,12 +11,12 @@ import { checkSolved, rotateFace } from "../../lib/cubeLogic";
 export function RubiksCube() {
   const groupRef = useRef<Group>(null);
   const [isAnimating, setIsAnimating] = useState(false);
-  const { cubeState, setCubeState, addMove, isScrambling, selectedSkin } = useCube();
+  const { cubeState, setCubeState, addMove, isScrambling, selectedSkin, autoRotate, movementType } = useCube();
   const { playHit, playSuccess } = useAudio();
 
-  // Auto-rotation when not interacting
+  // Auto-rotation when not interacting (can be toggled)
   useFrame((state, delta) => {
-    if (groupRef.current && !isAnimating) {
+    if (groupRef.current && !isAnimating && autoRotate) {
       groupRef.current.rotation.y += delta * 0.2;
     }
   });
@@ -48,6 +48,9 @@ export function RubiksCube() {
     setCubeState(newState);
     addMove(face);
 
+    // Use the selected movement type's duration
+    const animationDuration = MOVEMENT_TYPES[movementType].animationDuration;
+
     // Check if solved
     setTimeout(() => {
       if (checkSolved(newState)) {
@@ -55,8 +58,8 @@ export function RubiksCube() {
         console.log("Cube solved!");
       }
       setIsAnimating(false);
-    }, 300);
-  }, [cubeState, setCubeState, addMove, playHit, playSuccess]);
+    }, animationDuration);
+  }, [cubeState, setCubeState, addMove, playHit, playSuccess, movementType]);
 
   const renderCubePieces = () => {
     const pieces = [];
