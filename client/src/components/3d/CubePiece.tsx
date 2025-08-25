@@ -38,7 +38,7 @@ export function CubePiece({ position, colors, onClick, skin }: CubePieceProps) {
     ];
 
     faceColors.forEach(color => {
-      if (color) {
+      if (color !== null) {
         const material = new THREE.MeshLambertMaterial({ 
           color: color,
           transparent: skin.opacity < 1,
@@ -58,8 +58,12 @@ export function CubePiece({ position, colors, onClick, skin }: CubePieceProps) {
           materials.push(material);
         }
       } else {
-        // Black material for internal faces
-        materials.push(new THREE.MeshLambertMaterial({ color: 0x000000 }));
+        // Dark gray material for internal faces (instead of pure black)
+        materials.push(new THREE.MeshLambertMaterial({ 
+          color: 0x202020,
+          transparent: true,
+          opacity: 0.1
+        }));
       }
     });
 

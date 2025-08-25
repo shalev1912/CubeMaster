@@ -93,6 +93,7 @@ function App() {
             {showCanvas && (
               <KeyboardControls map={controls}>
                 <Canvas
+                  className="touch-none"
                   shadows
                   camera={{
                     position: [5, 5, 5],
@@ -121,6 +122,7 @@ function App() {
             {showCanvas && (
               <KeyboardControls map={controls}>
                 <Canvas
+                  className="touch-none"
                   shadows
                   camera={{
                     position: [5, 5, 5],

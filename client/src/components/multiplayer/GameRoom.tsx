@@ -98,6 +98,7 @@ export function GameRoom({ onNavigate }: GameRoomProps) {
       {gameState?.status === "playing" && (
         <KeyboardControls map={controls}>
           <Canvas
+            className="touch-none"
             shadows
             camera={{
               position: [5, 5, 5],

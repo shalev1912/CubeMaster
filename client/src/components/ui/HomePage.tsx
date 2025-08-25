@@ -38,15 +38,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </p>
           
           {/* User Info */}
-          <div className="flex items-center justify-center gap-4">
+          <div className="flex items-center justify-center gap-2 md:gap-4 flex-wrap">
             {isAuthenticated && user ? (
-              <div className="flex items-center gap-4">
-                <Badge variant="outline" className="text-white border-white/30 px-3 py-1">
-                  <User className="w-4 h-4 mr-2" />
+              <div className="flex items-center gap-2 md:gap-4 flex-wrap justify-center">
+                <Badge variant="outline" className="text-white border-white/30 px-2 md:px-3 py-1 text-xs md:text-sm">
+                  <User className="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2" />
                   {user.username}
                 </Badge>
                 
-                <Badge variant="outline" className="text-yellow-400 border-yellow-400 px-3 py-1">
+                <Badge variant="outline" className="text-yellow-400 border-yellow-400 px-2 md:px-3 py-1 text-xs md:text-sm">
                   {user.coins || 0} Coins
                 </Badge>
                 
@@ -54,26 +54,28 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   onClick={handleLogout}
                   variant="outline"
                   size="sm"
-                  className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+                  className="bg-white/10 border-white/20 text-white hover:bg-white/20 h-8 md:h-9 text-xs md:text-sm"
                 >
-                  <LogOut className="w-4 h-4 mr-2" />
+                  <LogOut className="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2" />
                   Logout
                 </Button>
               </div>
             ) : (
-              <div className="flex gap-2">
+              <div className="flex gap-2 flex-wrap justify-center">
                 <Button
                   onClick={() => onNavigate("login")}
                   variant="outline"
-                  className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+                  size="sm"
+                  className="bg-white/10 border-white/20 text-white hover:bg-white/20 h-8 md:h-9 text-xs md:text-sm"
                 >
-                  <LogIn className="w-4 h-4 mr-2" />
+                  <LogIn className="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2" />
                   Login
                 </Button>
                 
                 <Button
                   onClick={() => onNavigate("register")}
-                  className="bg-blue-600 hover:bg-blue-700 text-white"
+                  size="sm"
+                  className="bg-blue-600 hover:bg-blue-700 text-white h-8 md:h-9 text-xs md:text-sm"
                 >
                   Register
                 </Button>
@@ -83,10 +85,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
         
         {/* Main Menu */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {/* Free Play */}
           <Card className="bg-black/60 border-white/20 hover:bg-black/70 transition-colors cursor-pointer group">
-            <CardContent className="p-6 text-center">
+            <CardContent className="p-4 md:p-6 text-center">
               <div className="mb-4">
                 <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
                   <Play className="w-8 h-8 text-white" />
@@ -98,7 +100,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </p>
               <Button
                 onClick={() => onNavigate("game")}
-                className="w-full bg-green-600 hover:bg-green-700 text-white"
+                className="w-full bg-green-600 hover:bg-green-700 text-white h-10 md:h-11 text-sm md:text-base"
               >
                 Start Playing
               </Button>
@@ -107,7 +109,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           
           {/* Tutorial */}
           <Card className="bg-black/60 border-white/20 hover:bg-black/70 transition-colors cursor-pointer group">
-            <CardContent className="p-6 text-center">
+            <CardContent className="p-4 md:p-6 text-center">
               <div className="mb-4">
                 <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
                   <BookOpen className="w-8 h-8 text-white" />
@@ -119,7 +121,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </p>
               <Button
                 onClick={() => onNavigate("tutorial")}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white h-10 md:h-11 text-sm md:text-base"
               >
                 Learn to Solve
               </Button>
@@ -128,7 +130,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           
           {/* Multiplayer */}
           <Card className="bg-black/60 border-white/20 hover:bg-black/70 transition-colors cursor-pointer group">
-            <CardContent className="p-6 text-center">
+            <CardContent className="p-4 md:p-6 text-center">
               <div className="mb-4">
                 <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
                   <Users className="w-8 h-8 text-white" />
@@ -140,7 +142,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </p>
               <Button
                 onClick={() => onNavigate("multiplayer")}
-                className="w-full bg-red-600 hover:bg-red-700 text-white"
+                className="w-full bg-red-600 hover:bg-red-700 text-white h-10 md:h-11 text-sm md:text-base"
               >
                 Find Opponents
               </Button>
@@ -149,7 +151,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           
           {/* Leaderboard */}
           <Card className="bg-black/60 border-white/20 hover:bg-black/70 transition-colors cursor-pointer group">
-            <CardContent className="p-6 text-center">
+            <CardContent className="p-4 md:p-6 text-center">
               <div className="mb-4">
                 <div className="w-16 h-16 bg-yellow-600 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
                   <Trophy className="w-8 h-8 text-white" />
@@ -161,7 +163,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </p>
               <Button
                 onClick={() => onNavigate("leaderboard")}
-                className="w-full bg-yellow-600 hover:bg-yellow-700 text-white"
+                className="w-full bg-yellow-600 hover:bg-yellow-700 text-white h-10 md:h-11 text-sm md:text-base"
               >
                 View Rankings
               </Button>
@@ -170,7 +172,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           
           {/* Shop */}
           <Card className="bg-black/60 border-white/20 hover:bg-black/70 transition-colors cursor-pointer group">
-            <CardContent className="p-6 text-center">
+            <CardContent className="p-4 md:p-6 text-center">
               <div className="mb-4">
                 <div className="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
                   <ShoppingBag className="w-8 h-8 text-white" />
@@ -182,7 +184,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </p>
               <Button
                 onClick={() => onNavigate("shop")}
-                className="w-full bg-purple-600 hover:bg-purple-700 text-white"
+                className="w-full bg-purple-600 hover:bg-purple-700 text-white h-10 md:h-11 text-sm md:text-base"
               >
                 Browse Items
               </Button>
@@ -191,7 +193,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           
           {/* Settings */}
           <Card className="bg-black/60 border-white/20 hover:bg-black/70 transition-colors cursor-pointer group">
-            <CardContent className="p-6 text-center">
+            <CardContent className="p-4 md:p-6 text-center">
               <div className="mb-4">
                 <div className="w-16 h-16 bg-gray-600 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
                   <Settings className="w-8 h-8 text-white" />
